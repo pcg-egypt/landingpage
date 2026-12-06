@@ -1,26 +1,282 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   PCG palette — navy + white from the logo, brass as the accent.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #091c38;
+  --color-ink-900: #06142a;
+  --color-ink-800: #0f2747;
+  --color-ink-700: #1d3a60;
+  --color-ink-300: #8a97ab;
+  --color-sand: #f5f3ee;
+  --color-sand-200: #ebe7de;
+  --color-brass: #c9a24b;
+  --color-brass-600: #a9852f;
+  --color-brass-200: #ecdcb5;
+  --color-slate: #566173;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --font-body: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --header-h: 5rem;
+}
+
+html[lang="ar"] {
+  --font-body: var(--font-plex-arabic), var(--font-jost), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-alexandria), var(--font-jost), ui-sans-serif, sans-serif;
+}
+
+/* Letter-spacing breaks Arabic joining — neutralise every tracking utility. */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+html {
+  scroll-padding-top: var(--header-h);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white font-sans text-ink;
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Type helpers
+   --------------------------------------------------------------------------- */
+@utility display {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+html[lang="ar"] .display {
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+html[lang="ar"] .eyebrow {
+  font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal — elements carry [data-reveal]; RevealObserver flips
+   [data-inview] once they enter the viewport. Hidden only when JS runs.
+   --------------------------------------------------------------------------- */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+    transition:
+      opacity 0.9s var(--ease-out-quart),
+      transform 1.1s var(--ease-out-expo);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  [data-reveal][data-inview] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Rules that draw themselves across. */
+  [data-draw] {
+    transform: scaleX(0);
+    transition: transform 1.6s var(--ease-out-expo);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  [data-draw][data-inview] {
+    transform: scaleX(1);
+  }
+
+  /* Stripe "blinds" image reveal — echoes the panther's horizontal bands. */
+  [data-blinds] .blind {
+    transform-origin: right center;
+    transition: transform 1s var(--ease-out-expo);
+    transition-delay: calc(var(--i) * 70ms + var(--delay, 0ms));
+  }
+
+  [dir="rtl"] [data-blinds] .blind {
+    transform-origin: left center;
+  }
+
+  [data-blinds][data-inview] .blind {
+    transform: scaleX(0);
+  }
+
+  [data-blinds] .blinds-img {
+    transform: scale(1.08);
+    transition: transform 1.8s var(--ease-out-expo);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  [data-blinds][data-inview] .blinds-img {
+    transform: scale(1);
+  }
+}
+
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-blinds] .blind {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero panther — stripes sweep in from the tail, then drift with pointer
+   and scroll. Parallax uses `translate` so it never fights the entrance
+   animation's `transform`.
+   --------------------------------------------------------------------------- */
+.panther-stripe {
+  transform-box: fill-box;
+  transform-origin: right center;
+  translate: calc((var(--mx, 0) * 10 + var(--sp, 0) * 160) * var(--d) * 1px) 0;
+  transition: translate 0.9s var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panther-animate .panther-stripe {
+    animation: stripe-in 1.3s var(--ease-out-expo) both;
+    animation-delay: calc(var(--order) * 28ms + 250ms);
+  }
+}
+
+@keyframes stripe-in {
+  from {
+    opacity: 0;
+    transform: translateX(28%) scaleX(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A panther inside a [data-reveal] block waits until it scrolls into view. */
+@media (scripting: enabled) {
+  [data-reveal]:not([data-inview]) .panther-animate :is(.panther-stripe, .panther-glint) {
+    animation-play-state: paused;
+  }
+}
+
+/* One slow brass glint that crosses the panther after it lands. */
+.panther-glint {
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panther-animate .panther-glint {
+    animation: glint 2.4s var(--ease-out-quart) 1.6s both;
+  }
+}
+
+@keyframes glint {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(460%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Project hero photo eases back into place on load. */
+@keyframes settle {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+/* Small hover twitch for the nav logo stripes. */
+.logo-mark path {
+  transition: translate 0.5s var(--ease-out-expo);
+  transition-delay: calc(var(--order) * 12ms);
+}
+
+.logo-link:hover .logo-mark path {
+  translate: calc(var(--d) * -3px) 0;
+}
+
+/* Underline that draws from the reading-start side. */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+
+[dir="rtl"] .link-line {
+  background-position: right bottom;
+}
+
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Mirror directional arrows for RTL. */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The panther walks toward the reading direction: mirrored in Arabic. */
+[dir="rtl"] .panther-flip {
+  transform: scaleX(-1);
 }

@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "siteName": "Panthera Capital Group",
+    "title": "Panthera Capital Group | Property & Asset Management",
+    "description": "Panthera Capital Group (PCG) manages retail and dining destinations across Egypt — leasing, operations, tenant relations and long-term asset performance.",
+    "projectsTitle": "Projects",
+    "projectsDescription": "The retail and dining destinations managed day to day by Panthera Capital Group.",
+    "aboutTitle": "About us",
+    "aboutDescription": "Who Panthera Capital Group is, what we believe and how we manage the destinations in our care.",
+    "contactTitle": "Contact us",
+    "contactDescription": "Get in touch with Panthera Capital Group about leasing, property management or partnerships."
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About us",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "close": "Close",
+    "switchLabel": "العربية",
+    "switchAria": "Switch to Arabic",
+    "skip": "Skip to content",
+    "homeAria": "Panthera Capital Group — home"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Property & asset management",
+      "title": "Steady hands for places that never stand still.",
+      "lede": "Panthera Capital Group manages retail and dining destinations across Egypt — keeping them well leased, well run and worth coming back to.",
+      "primary": "Explore our projects",
+      "secondary": "Talk to us",
+      "scroll": "Scroll",
+      "portfolio": "Currently managing"
+    },
+    "intro": {
+      "label": "Who we are",
+      "statement": "We look after the places people shop, dine and gather — so the owners behind them can think in years, not days.",
+      "body": "From tenant mix and leasing to daily operations and the visitor experience, PCG runs every part of a destination as one accountable team. One partner, one standard, every day the doors are open.",
+      "link": "More about PCG",
+      "stats": [
+        {
+          "value": "04",
+          "label": "Destinations under management"
+        },
+        {
+          "value": "06",
+          "label": "Management disciplines, in-house"
+        }
+      ]
+    },
+    "projects": {
+      "label": "Selected work",
+      "title": "Destinations in our care",
+      "body": "Malls and dining hubs across Greater Cairo, each run day to day by the PCG team.",
+      "cta": "View all projects"
+    },
+    "services": {
+      "label": "What we do",
+      "title": "Everything a destination needs to perform",
+      "items": [
+        {
+          "title": "Leasing & tenant mix",
+          "body": "We curate tenant line-ups that fit the catchment, then negotiate and renew leases that protect long-term value."
+        },
+        {
+          "title": "Property operations",
+          "body": "Cleaning, security, maintenance and utilities, run to a defined standard every day the doors are open."
+        },
+        {
+          "title": "Tenant relations",
+          "body": "One point of contact for every tenant, with regular reviews that keep partnerships healthy and problems small."
+        },
+        {
+          "title": "Marketing & activation",
+          "body": "Campaigns, events and seasonal programming that give visitors a reason to return."
+        },
+        {
+          "title": "Financial reporting",
+          "body": "Clear budgets, collections and monthly reporting, so owners always know where their asset stands."
+        },
+        {
+          "title": "Asset strategy",
+          "body": "Repositioning, upgrades and capital planning, guided by how the destination actually performs."
+        }
+      ]
+    },
+    "approach": {
+      "label": "How we work",
+      "title": "A clear method, applied every day",
+      "steps": [
+        {
+          "title": "Assess",
+          "body": "We study the asset, its catchment and its numbers before recommending anything."
+        },
+        {
+          "title": "Position",
+          "body": "We define who the destination is for and shape the tenant mix around them."
+        },
+        {
+          "title": "Operate",
+          "body": "Our teams run the property to a published standard — on site, on time."
+        },
+        {
+          "title": "Refine",
+          "body": "Monthly reviews turn performance data into the next round of improvements."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Have a destination that deserves a steady hand?",
+      "body": "Tell us about your asset and we'll show you how PCG would run it.",
+      "button": "Start a conversation"
+    }
+  },
+  "projects": {
+    "label": "Portfolio",
+    "title": "Our projects",
+    "lede": "Four destinations across Greater Cairo — different in character, managed to the same standard.",
+    "view": "View project",
+    "facts": {
+      "type": "Type",
+      "location": "Location",
+      "status": "Status",
+      "role": "Our role"
+    },
+    "status": "Operational",
+    "role": "Property & asset management",
+    "overview": "Overview",
+    "highlights": "Highlights",
+    "services": "What PCG manages",
+    "gallery": "Gallery",
+    "next": "Next project",
+    "back": "All projects",
+    "openMap": "Open in Maps",
+    "photo": "Photo",
+    "of": "of",
+    "prev": "Previous photo",
+    "nextPhoto": "Next photo",
+    "closeGallery": "Close gallery",
+    "openPhoto": "Open photo"
+  },
+  "about": {
+    "label": "About us",
+    "title": "Patience, precision and presence.",
+    "lede": "PCG is a property and asset management company. We take responsibility for how a destination runs — and for how it performs over time.",
+    "story": {
+      "label": "Our story",
+      "title": "Great places deserve to be run as well as they were built.",
+      "paragraphs": [
+        "A well-designed mall can still fall short if the tenant mix drifts, the maintenance slips or no one is accountable for the visitor's day. PCG exists to close that gap.",
+        "We work as the owner's operating team: leasing, operations, tenant relations, marketing and reporting under one roof, with people on site who know every unit and every tenant by name."
+      ]
+    },
+    "mission": {
+      "label": "Mission",
+      "body": "To run retail and dining destinations with the discipline of an investor and the care of a host."
+    },
+    "vision": {
+      "label": "Vision",
+      "body": "To be the management partner owners trust with the destinations that matter most to them."
+    },
+    "values": {
+      "label": "What we stand for",
+      "title": "Four principles behind every decision",
+      "items": [
+        {
+          "title": "Discipline",
+          "body": "Standards are written down, measured and kept — not just promised."
+        },
+        {
+          "title": "Stewardship",
+          "body": "We manage every asset as if it were our own, with the long term in mind."
+        },
+        {
+          "title": "Transparency",
+          "body": "Owners and tenants hear the facts early, good or bad."
+        },
+        {
+          "title": "Presence",
+          "body": "Our people are on the ground, not behind a desk somewhere else."
+        }
+      ]
+    },
+    "name": {
+      "label": "The name",
+      "title": "Why a panther?",
+      "body": "Panthera is the genus of the great cats — animals defined by focus, patience and precise movement. It's how we approach management: watch closely, move deliberately and act with intent. The stripes in our mark are the rhythm of that work: steady, repeated and exact."
+    }
+  },
+  "contact": {
+    "label": "Contact us",
+    "title": "Let's talk about your destination.",
+    "lede": "Leasing enquiries, management mandates or partnerships — tell us what you have in mind and the right person will get back to you.",
+    "details": {
+      "title": "Reach us directly",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Office",
+      "hours": "Hours"
+    },
+    "form": {
+      "title": "Send us a message",
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "company": "Company (optional)",
+      "topic": "I'm interested in",
+      "topics": {
+        "leasing": "Leasing a unit",
+        "management": "Management for my property",
+        "partnership": "A partnership",
+        "general": "Something else"
+      },
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thank you — your message is on its way. We'll be in touch shortly.",
+      "error": "Something went wrong and your message wasn't sent. Please try again or email us directly.",
+      "required": "Please fill in this field.",
+      "invalidEmail": "Please enter a valid email address.",
+      "another": "Send another message"
+    }
+  },
+  "footer": {
+    "tagline": "Property & asset management for retail and dining destinations.",
+    "explore": "Explore",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "top": "Back to top"
+  },
+  "notFound": {
+    "title": "This page has wandered off.",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home"
+  }
+}
