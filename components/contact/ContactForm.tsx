@@ -10,6 +10,9 @@ type Field = "name" | "email" | "message";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Web3Forms public access key — submissions are emailed to the inbox it was created for. */
+const WEB3FORMS_ACCESS_KEY = "3f9d3324-6de2-4081-843f-a48d1577625f";
+
 export function ContactForm({ copy }: { copy: Copy }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -17,7 +20,8 @@ export function ContactForm({ copy }: { copy: Copy }) {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData) as Record<string, string>;
 
     const next: Partial<Record<Field, string>> = {};
     if (!data.name?.trim()) next.name = copy.required;
@@ -31,13 +35,18 @@ export function ContactForm({ copy }: { copy: Copy }) {
     }
 
     setStatus("sending");
+    // Send the readable topic label rather than its key, and put it in the subject
+    // so enquiries can be routed at a glance.
+    const topic = copy.topics[data.topic as keyof Copy["topics"]] ?? data.topic;
+    formData.set("topic", topic);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", `${copy.emailSubject}: ${topic}`);
+    formData.append("from_name", "PCG Website");
+
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message);
       form.reset();
       setStatus("success");
     } catch {
@@ -133,8 +142,8 @@ export function ContactForm({ copy }: { copy: Copy }) {
         {fieldError("message")}
       </label>
 
-      {/* Honeypot — hidden from people, tempting for bots. */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      {/* Web3Forms honeypot — hidden from people; submissions with it ticked are dropped as spam. */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <button

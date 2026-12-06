@@ -218,7 +218,8 @@
       "error": "Something went wrong and your message wasn't sent. Please try again or email us directly.",
       "required": "Please fill in this field.",
       "invalidEmail": "Please enter a valid email address.",
-      "another": "Send another message"
+      "another": "Send another message",
+      "emailSubject": "New website inquiry"
     }
   },
   "footer": {
