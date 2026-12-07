@@ -9,12 +9,10 @@ import { Arrow, ArrowUpRight } from "@/components/ui/Arrow";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale, locales } from "@/lib/i18n";
 import { getProject, nextProject, projects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
-/**
- * Every part of this page depends on the slug, so there's no shared shell worth
- * prefetching across project links. All slugs are prerendered as static HTML.
- */
-export const instant = false;
+/** All slugs are prerendered as static HTML; unknown slugs 404. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug })));
@@ -31,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
       canonical: `/${lang}/projects/${slug}`,
       languages: { en: `/en/projects/${slug}`, ar: `/ar/projects/${slug}` },
     },
-    openGraph: { images: [{ url: project.cover }] },
+    openGraph: { images: [{ url: new URL(project.cover, site.url).href }] },
   };
 }
 

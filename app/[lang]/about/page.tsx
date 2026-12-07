@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
+import { asset } from "@/lib/site";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { PantherMark } from "@/components/brand/PantherMark";
@@ -51,13 +52,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
         <div className="grid grid-cols-5 gap-4 lg:col-span-6">
           <StripeImage
-            src="/images/projects/central-5/03.jpg"
+            src={asset("/images/projects/central-5/03.jpg")}
             alt=""
             sizes="(min-width: 1024px) 30vw, 60vw"
             className="col-span-3 aspect-[3/4]"
           />
           <StripeImage
-            src="/images/projects/misr-el-mahrousa/02.jpg"
+            src={asset("/images/projects/misr-el-mahrousa/02.jpg")}
             alt=""
             sizes="(min-width: 1024px) 20vw, 40vw"
             className="col-span-2 mt-24 aspect-[3/4]"

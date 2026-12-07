@@ -5,13 +5,8 @@ import type { Dictionary } from "@/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-async function currentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
 export async function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const year = await currentYear();
+  const year = new Date().getFullYear(); // fixed at build time (static export)
   const links = [
     { href: `/${lang}`, label: dict.nav.home },
     { href: `/${lang}/projects`, label: dict.nav.projects },

@@ -21,3 +21,11 @@ export const site = {
     instagram: "",
   },
 } as const;
+
+/**
+ * Prefixes a /public asset path with the deploy base path (e.g. GitHub Pages
+ * project sites live under "/<repo>"). next/image doesn't add basePath to string srcs.
+ */
+export function asset(path: string): string {
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+}

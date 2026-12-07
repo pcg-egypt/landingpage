@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { getDictionary } from "@/dictionaries";
 import { dirOf, hasLocale, locales } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { asset, site } from "@/lib/site";
 
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
 const alexandria = Alexandria({ subsets: ["arabic"], variable: "--font-alexandria", display: "swap" });
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: dict.meta.title,
       description: dict.meta.description,
       locale: lang === "ar" ? "ar_EG" : "en_US",
-      images: [{ url: "/images/projects/central-5/01.jpg" }],
+      images: [{ url: new URL(asset("/images/projects/central-5/01.jpg"), site.url).href }],
     },
   };
 }

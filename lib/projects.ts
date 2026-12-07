@@ -1,4 +1,5 @@
 import type { Localized } from "./i18n";
+import { asset } from "./site";
 
 export interface Project {
   slug: string;
@@ -19,7 +20,7 @@ export interface Project {
 }
 
 function photos(slug: string, count: number): string[] {
-  return Array.from({ length: count }, (_, i) => `/images/projects/${slug}/${String(i + 1).padStart(2, "0")}.jpg`);
+  return Array.from({ length: count }, (_, i) => asset(`/images/projects/${slug}/${String(i + 1).padStart(2, "0")}.jpg`));
 }
 
 export const projects: Project[] = [
@@ -62,7 +63,7 @@ export const projects: Project[] = [
       en: ["Leasing & tenant mix", "Property operations", "Tenant relations", "Marketing & activation"],
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
-    cover: "/images/projects/east-view/01.jpg",
+    cover: asset("/images/projects/east-view/01.jpg"),
     gallery: photos("east-view", 5),
   },
   {
@@ -99,7 +100,7 @@ export const projects: Project[] = [
       en: ["Property operations", "Tenant relations", "Facility & safety management", "Marketing & activation"],
       ar: ["تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة", "التسويق والفعاليات"],
     },
-    cover: "/images/projects/pyramids-avenue/01.jpg",
+    cover: asset("/images/projects/pyramids-avenue/01.jpg"),
     gallery: photos("pyramids-avenue", 5),
   },
   {
@@ -141,7 +142,7 @@ export const projects: Project[] = [
       en: ["Leasing & tenant mix", "Property operations", "Tenant relations", "Financial reporting"],
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التقارير المالية"],
     },
-    cover: "/images/projects/central-5/01.jpg",
+    cover: asset("/images/projects/central-5/01.jpg"),
     gallery: photos("central-5", 5),
   },
   {
@@ -178,7 +179,7 @@ export const projects: Project[] = [
       en: ["Concept & tenant curation", "Property operations", "Tenant relations", "Marketing & activation"],
       ar: ["الحفاظ على الفكرة واختيار المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
-    cover: "/images/projects/misr-el-mahrousa/01.jpg",
+    cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
     gallery: photos("misr-el-mahrousa", 4),
   },
 ];
