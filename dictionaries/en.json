@@ -25,21 +25,20 @@
   "home": {
     "hero": {
       "eyebrow": "Property & asset management",
-      "title": "Steady hands for places that never stand still.",
-      "lede": "Panthera Capital Group manages retail and dining destinations across Egypt — keeping them well leased, well run and worth coming back to.",
+      "title": "Where properties reach their full potential.",
+      "lede": "Panthera Capital Group operates and manages properties and assets all across Egypt. From cleaning to leasing and everything in between, we handle it all.",
       "primary": "Explore our projects",
       "secondary": "Talk to us",
-      "scroll": "Scroll",
-      "portfolio": "Currently managing"
+      "scroll": "Scroll"
     },
     "intro": {
       "label": "Who we are",
-      "statement": "We look after the places people shop, dine and gather — so the owners behind them can think in years, not days.",
+      "statement": "We are PCG. We help properties reach their full potential, in order to create unique experiences.",
       "body": "From tenant mix and leasing to daily operations and the visitor experience, PCG runs every part of a destination as one accountable team. One partner, one standard, every day the doors are open.",
       "link": "More about PCG",
       "stats": [
         {
-          "value": "04",
+          "value": "06",
           "label": "Destinations under management"
         },
         {
@@ -51,7 +50,7 @@
     "projects": {
       "label": "Selected work",
       "title": "Destinations in our care",
-      "body": "Malls and dining hubs across Greater Cairo, each run day to day by the PCG team.",
+      "body": "Malls, dining hubs and community destinations across Egypt, each run day to day by the PCG team.",
       "cta": "View all projects"
     },
     "services": {
@@ -107,7 +106,7 @@
       ]
     },
     "cta": {
-      "title": "Have a destination that deserves a steady hand?",
+      "title": "Have a property ready to reach its full potential?",
       "body": "Tell us about your asset and we'll show you how PCG would run it.",
       "button": "Start a conversation"
     }
@@ -115,7 +114,7 @@
   "projects": {
     "label": "Portfolio",
     "title": "Our projects",
-    "lede": "Four destinations across Greater Cairo — different in character, managed to the same standard.",
+    "lede": "Six destinations across Egypt — different in character, managed to the same standard.",
     "view": "View project",
     "facts": {
       "type": "Type",

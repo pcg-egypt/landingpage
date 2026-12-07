@@ -182,6 +182,90 @@ export const projects: Project[] = [
     cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
     gallery: photos("misr-el-mahrousa", 4),
   },
+  {
+    slug: "north-lanes",
+    name: { en: "North Lanes", ar: "نورث لينز" },
+    tagline: { en: "Sahel's first drive-thru food & beverage spot", ar: "أول محطة درايف ثرو للأطعمة والمشروبات في الساحل" },
+    summary: {
+      en: "A reimagining of fast food in a modern, stylish setting — a convenient stop for beach-goers, travellers and locals after a quick, high-quality meal on the go.",
+      ar: "إعادة تصوّر للوجبات السريعة في بيئة عصرية أنيقة — محطة مريحة لمرتادي الشاطئ والمسافرين والسكان المحليين الباحثين عن وجبة سريعة وعالية الجودة أثناء التنقل.",
+    },
+    overview: {
+      en: [
+        "North Lanes is Sahel's first drive-thru food and beverage destination — a reimagining of fast food in a modern, stylish setting.",
+        "Designed around people on the move, it gives beach-goers, travellers and locals a convenient way to pick up a quick, high-quality meal without leaving the road. PCG keeps the line-up sharp and the operation running smoothly through the busiest stretches of the season.",
+      ],
+      ar: [
+        "نورث لينز هي أول وجهة درايف ثرو للأطعمة والمشروبات في الساحل — إعادة تصوّر للوجبات السريعة في بيئة عصرية أنيقة.",
+        "صُمّمت حول الأشخاص أثناء تنقلهم، لتمنح مرتادي الشاطئ والمسافرين والسكان المحليين طريقة مريحة للحصول على وجبة سريعة وعالية الجودة دون مغادرة الطريق. وتحافظ PCG على تميّز مزيج العلامات وسلاسة التشغيل في أكثر فترات الموسم ازدحاماً.",
+      ],
+    },
+    highlights: {
+      en: [
+        "Sahel's first drive-thru F&B destination",
+        "Built for beach-goers, travellers and locals",
+        "Modern, stylish design",
+        "Quick, high-quality dining on the go",
+      ],
+      ar: [
+        "أول وجهة درايف ثرو للأطعمة والمشروبات في الساحل",
+        "مصمّمة لمرتادي الشاطئ والمسافرين والسكان المحليين",
+        "تصميم عصري أنيق",
+        "وجبات سريعة وعالية الجودة أثناء التنقل",
+      ],
+    },
+    type: { en: "Drive-thru F&B destination", ar: "وجهة درايف ثرو للأطعمة والمشروبات" },
+    location: { en: "Sahel", ar: "الساحل" },
+    mapUrl: "https://maps.app.goo.gl/jVuZoypkZqWDmVAu7",
+    services: {
+      en: ["Leasing & tenant mix", "Property operations", "Tenant relations", "Marketing & activation"],
+      ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
+    },
+    cover: asset("/images/projects/north-lanes/01.jpg"),
+    gallery: photos("north-lanes", 8),
+  },
+  {
+    slug: "khalf-el-academy",
+    name: { en: "Khalf el Academy", ar: "خلف الأكاديمية" },
+    tagline: { en: "Your all-in-one hub for shopping, dining and services", ar: "وجهتك الشاملة للتسوق والطعام والخدمات" },
+    summary: {
+      en: "A community hub that brings together curated retail, dining and essential services — equally suited to a quick errand or a relaxed day out.",
+      ar: "مركز مجتمعي يجمع بين تشكيلة مختارة من متاجر التجزئة وخيارات الطعام والخدمات الأساسية — يناسب المهام السريعة كما يناسب قضاء يوم هادئ.",
+    },
+    overview: {
+      en: [
+        "Khalf el Academy is a community hub designed around the diverse needs of the neighbourhood it serves.",
+        "Retail stores, dining and essential services sit side by side, so visitors can take care of daily life in a single, well-managed destination. PCG curates the tenant mix and runs the property day to day.",
+      ],
+      ar: [
+        "خلف الأكاديمية مركز مجتمعي صُمّم حول الاحتياجات المتنوعة للمنطقة التي يخدمها.",
+        "تتجاور متاجر التجزئة وخيارات الطعام والخدمات الأساسية، ليتمكن الزوار من إنجاز احتياجاتهم اليومية في وجهة واحدة تُدار باحترافية. وتتولى PCG اختيار المستأجرين وتشغيل العقار يومياً.",
+      ],
+    },
+    highlights: {
+      en: [
+        "Retail, dining and essential services in one place",
+        "Designed around community needs",
+        "Curated tenant selection",
+        "Managed day to day by PCG",
+      ],
+      ar: [
+        "تسوق وطعام وخدمات أساسية في مكان واحد",
+        "مصمّم حول احتياجات المجتمع",
+        "اختيار مدروس للمستأجرين",
+        "يُدار يومياً بواسطة PCG",
+      ],
+    },
+    type: { en: "Community hub", ar: "مركز مجتمعي" },
+    location: { en: "Behind the Police Academy, New Cairo", ar: "خلف أكاديمية الشرطة، القاهرة الجديدة" },
+    mapUrl: "https://maps.app.goo.gl/NeaDjmeVev3bCz7C7",
+    services: {
+      en: ["Leasing & tenant mix", "Property operations", "Tenant relations", "Facility & safety management"],
+      ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة"],
+    },
+    cover: asset("/images/projects/khalf-el-academy/01.jpg"),
+    gallery: photos("khalf-el-academy", 2),
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

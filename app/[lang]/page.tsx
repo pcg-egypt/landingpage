@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { HeroPanther } from "@/components/home/HeroPanther";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -19,13 +19,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const dict = await getDictionary(lang);
   const { hero, intro, services, approach, cta } = dict.home;
 
-  // Editorial layout: wide / narrow, then narrow / wide.
-  const layout = [
-    { col: "lg:col-span-7", aspect: "aspect-[4/3]", offset: "" },
-    { col: "lg:col-span-5", aspect: "aspect-[4/5]", offset: "lg:mt-40" },
-    { col: "lg:col-span-5", aspect: "aspect-[4/5]", offset: "" },
-    { col: "lg:col-span-7", aspect: "aspect-[4/3]", offset: "lg:mt-40" },
-  ];
+  // The home page features three projects; the full list lives on /projects.
+  const featured = projects.slice(0, 3);
 
   return (
     <>
@@ -40,7 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <HeroPanther className="w-[88%] text-white sm:w-[66%] lg:w-[52%]" />
           </div>
 
-          <div className="pb-14">
+          <div className="pb-6">
             <div data-reveal suppressHydrationWarning style={delay(900)}>
               <Eyebrow tone="light">{hero.eyebrow}</Eyebrow>
             </div>
@@ -60,20 +55,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                 </ButtonLink>
               </div>
             </div>
-          </div>
-
-          <div data-reveal suppressHydrationWarning style={delay(1300)} className="border-t border-white/15 pt-6">
-            <p className="eyebrow text-white/50">{hero.portfolio}</p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-4">
-              {projects.map((p, i) => (
-                <li key={p.slug}>
-                  <Link href={`/${lang}/projects/${p.slug}`} className="group flex items-baseline gap-3 text-white/80 hover:text-white">
-                    <span className="text-xs text-brass tabular-nums">0{i + 1}</span>
-                    <span className="link-line">{p.name[lang]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
@@ -127,19 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-x-10 gap-y-16 lg:grid-cols-12">
-          {projects.map((p, i) => (
-            <ProjectCard
-              key={p.slug}
-              project={p}
-              index={i}
-              lang={lang}
-              aspect={layout[i].aspect}
-              className={`${layout[i].col} ${layout[i].offset}`}
-              sizes={i % 3 === 0 ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
-            />
-          ))}
-        </div>
+        <FeaturedProjects projects={featured} lang={lang} />
       </section>
 
       {/* -------------------------------------------------------- Services */}

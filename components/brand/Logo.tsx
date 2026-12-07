@@ -25,13 +25,19 @@ function Subline({ className }: { className?: string }) {
   );
 }
 
-/** Compact horizontal lockup used in the navbar. Always laid out LTR. */
+/**
+ * Compact stacked lockup used in the navbar: the mark, the "Panthera Capital
+ * Group" wordmark (same letterforms as the original logo) and the service line.
+ * Always laid out LTR.
+ */
 export function LogoInline({ className }: { className?: string }) {
   return (
-    <span dir="ltr" className={`inline-flex items-center gap-3 ${className ?? ""}`}>
-      <PantherMark className="logo-mark h-8 w-auto" />
-      <span className="h-6 w-px bg-current opacity-25" />
-      <Letters className="h-4 w-auto" />
+    <span dir="ltr" lang="en" className={`inline-flex flex-col items-center ${className ?? ""}`}>
+      <PantherMark className="logo-mark h-9 w-auto" />
+      <Subline className="mt-1.5 h-[7px] w-auto" />
+      <span className="mt-[5px] font-[family-name:var(--font-jost)] text-[8.5px] font-medium uppercase leading-none tracking-[0.22em] opacity-70">
+        Property &amp; Asset Management
+      </span>
     </span>
   );
 }
