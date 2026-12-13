@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Jost, Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </main>
         <Footer lang={lang} dict={dict} />
         <RevealObserver />
+        <Analytics />
       </body>
     </html>
   );
