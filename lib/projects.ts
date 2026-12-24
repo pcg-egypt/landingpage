@@ -194,7 +194,7 @@ export const projects: Project[] = [
     cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
     coverPosition: "50% 39%",
     heroPosition: "50% 25%",
-    gallery: photos("misr-el-mahrousa", 4),
+    gallery: photos("misr-el-mahrousa", 3),
     portraitGallery: true,
   },
   {
