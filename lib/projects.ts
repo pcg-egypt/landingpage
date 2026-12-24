@@ -192,7 +192,7 @@ export const projects: Project[] = [
       ar: ["الحفاظ على الفكرة واختيار المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
-    coverPosition: "50% 8%",
+    coverPosition: "50% 39%",
     heroPosition: "50% 25%",
     gallery: photos("misr-el-mahrousa", 4),
     portraitGallery: true,

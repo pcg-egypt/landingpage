@@ -49,7 +49,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
                       position={p.coverPosition}
                       alt=""
                       sizes="(min-width: 1024px) 58vw, 100vw"
-                      className="aspect-[16/11]"
+                      className="aspect-[4/3]"
                       priority={i === 0}
                     />
                   </div>
