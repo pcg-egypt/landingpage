@@ -27,7 +27,7 @@ export function ProjectCard({
     <Link href={`/${lang}/projects/${project.slug}`} className={`group block ${className}`}>
       <div className="overflow-hidden">
         <div className="transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.035]">
-          <StripeImage src={project.cover} alt={project.name[lang]} sizes={sizes} className={aspect} />
+          <StripeImage src={project.cover} position={project.coverPosition} alt={project.name[lang]} sizes={sizes} className={aspect} />
         </div>
       </div>
       <div className="mt-6 flex items-start justify-between gap-6" data-reveal suppressHydrationWarning>

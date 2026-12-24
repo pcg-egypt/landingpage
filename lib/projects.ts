@@ -16,7 +16,14 @@ export interface Project {
   /** What PCG is responsible for on this asset. */
   services: Localized<string[]>;
   cover: string;
+  /** CSS object-position keeping the subject in frame when the cover is cropped. Defaults to the centre. */
+  coverPosition?: string;
+  /** Overrides coverPosition in the project page hero, which crops much wider than the cards. */
+  heroPosition?: string;
+  /** The first photo is the cover; the rest fill the gallery grid. */
   gallery: string[];
+  /** Set when the gallery photos are all portrait, so the grid uses portrait tiles. */
+  portraitGallery?: boolean;
 }
 
 function photos(slug: string, count: number): string[] {
@@ -65,6 +72,7 @@ export const projects: Project[] = [
     },
     cover: asset("/images/projects/east-view/01.jpg"),
     gallery: photos("east-view", 5),
+    portraitGallery: true,
   },
   {
     slug: "pyramids-avenue",
@@ -101,6 +109,8 @@ export const projects: Project[] = [
       ar: ["تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/pyramids-avenue/01.jpg"),
+    coverPosition: "50% 28%",
+    heroPosition: "50% 62%",
     gallery: photos("pyramids-avenue", 5),
   },
   {
@@ -143,7 +153,9 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التقارير المالية"],
     },
     cover: asset("/images/projects/central-5/01.jpg"),
-    gallery: photos("central-5", 5),
+    coverPosition: "50% 12%",
+    gallery: photos("central-5", 4),
+    portraitGallery: true,
   },
   {
     slug: "misr-el-mahrousa",
@@ -180,7 +192,10 @@ export const projects: Project[] = [
       ar: ["الحفاظ على الفكرة واختيار المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
+    coverPosition: "50% 8%",
+    heroPosition: "50% 25%",
     gallery: photos("misr-el-mahrousa", 4),
+    portraitGallery: true,
   },
   {
     slug: "north-lanes",
@@ -222,7 +237,8 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/north-lanes/01.jpg"),
-    gallery: photos("north-lanes", 8),
+    gallery: photos("north-lanes", 7),
+    portraitGallery: true,
   },
   {
     slug: "khalf-el-academy",
@@ -264,6 +280,7 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة"],
     },
     cover: asset("/images/projects/khalf-el-academy/01.jpg"),
+    coverPosition: "50% 40%",
     gallery: photos("khalf-el-academy", 2),
   },
 ];

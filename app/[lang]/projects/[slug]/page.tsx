@@ -54,15 +54,24 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
     <>
       {/* ------------------------------------------------------------ Hero */}
       <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink text-white">
-        <Image
-          src={project.cover}
-          alt={project.name[lang]}
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 animate-[settle_2.4s_cubic-bezier(0.16,1,0.3,1)_both] object-cover"
+        {/* On desktop the covers are stretched past their native width: a slight blur hides the pixelation.
+            The wrapper overhangs the section so the blur doesn't fade at the edges. */}
+        <div className="absolute inset-0 -z-20 lg:-inset-2 lg:blur-[2px]">
+          <Image
+            src={project.cover}
+            style={{ objectPosition: project.heroPosition ?? project.coverPosition }}
+            alt={project.name[lang]}
+            fill
+            priority
+            sizes="100vw"
+            className="animate-[settle_2.4s_cubic-bezier(0.16,1,0.3,1)_both] object-cover"
+          />
+        </div>
+        {/* Darker on desktop, for the same reason. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/10 to-ink/90 lg:from-ink/80 lg:via-ink/55 lg:to-ink/95"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/10 to-ink/90" />
 
         <div className="mx-auto w-full max-w-7xl px-6 pt-32 pb-14 lg:px-10 lg:pb-20">
           <Link
@@ -73,7 +82,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             <Arrow className="h-4 w-4 rotate-180 transition-transform duration-500 ease-out-expo group-hover:-translate-x-1 rtl:group-hover:translate-x-1" />
             {copy.back}
           </Link>
-          <h1 data-reveal suppressHydrationWarning style={delay(100)} className="display mt-8 text-5xl sm:text-6xl lg:text-8xl">
+          <h1
+            data-reveal suppressHydrationWarning
+            style={delay(100)}
+            className="display mt-8 text-5xl sm:text-6xl lg:text-8xl"
+          >
             {project.name[lang]}
           </h1>
           <p data-reveal suppressHydrationWarning style={delay(200)} className="mt-5 max-w-2xl text-xl text-white/80">
@@ -155,6 +168,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </div>
         <Gallery
           images={project.gallery.slice(1)}
+          portrait={project.portraitGallery}
           alt={project.name[lang]}
           labels={{
             photo: copy.photo,
@@ -171,6 +185,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       <Link href={`/${lang}/projects/${next.slug}`} className="group relative isolate block overflow-hidden bg-ink text-white">
         <Image
           src={next.cover}
+          style={{ objectPosition: next.coverPosition }}
           alt=""
           fill
           sizes="100vw"

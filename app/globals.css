@@ -36,8 +36,8 @@ html[lang="ar"] {
   --font-heading: var(--font-alexandria), var(--font-jost), ui-sans-serif, sans-serif;
 }
 
-/* Letter-spacing breaks Arabic joining — neutralise every tracking utility. */
-html[lang="ar"] * {
+/* Letter-spacing breaks Arabic joining — neutralise every tracking utility, except on English text such as the logo. */
+html[lang="ar"] *:not([lang="en"], [lang="en"] *) {
   letter-spacing: 0 !important;
 }
 

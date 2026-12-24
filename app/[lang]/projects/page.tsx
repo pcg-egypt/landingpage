@@ -46,6 +46,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
                   <div className="transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.035]">
                     <StripeImage
                       src={p.cover}
+                      position={p.coverPosition}
                       alt=""
                       sizes="(min-width: 1024px) 58vw, 100vw"
                       className="aspect-[16/11]"

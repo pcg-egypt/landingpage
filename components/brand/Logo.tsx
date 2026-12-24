@@ -28,15 +28,15 @@ function Subline({ className }: { className?: string }) {
 /**
  * Compact stacked lockup used in the navbar: the mark, the "Panthera Capital
  * Group" wordmark (same letterforms as the original logo) and the service line.
- * Always laid out LTR.
+ * Always laid out LTR. Every part is sized in em, so the font size scales the whole lockup.
  */
 export function LogoInline({ className }: { className?: string }) {
   return (
-    <span dir="ltr" lang="en" className={`inline-flex flex-col items-center ${className ?? ""}`}>
-      <PantherMark className="logo-mark h-9 w-auto" />
-      <Subline className="mt-1.5 h-[7px] w-auto" />
-      <span className="mt-[5px] font-[family-name:var(--font-jost)] text-[8.5px] font-medium uppercase leading-none tracking-[0.22em] opacity-70">
-        Property &amp; Asset Management
+    <span dir="ltr" lang="en" className={`inline-flex flex-col items-center text-[5.8px] md:text-[7px] ${className ?? ""}`}>
+      <PantherMark className="logo-mark h-[4.25em] w-auto" />
+      <Subline className="mt-[0.7em] h-[0.825em] w-auto" />
+      <span className="mt-[0.6em] whitespace-nowrap font-[family-name:var(--font-jost)] font-medium uppercase leading-none tracking-[0.22em] opacity-70">
+        Property &amp; Facility Management
       </span>
     </span>
   );

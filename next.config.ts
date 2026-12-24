@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true, // Required for static exports unless using a custom image loader
   },
+  // GitHub Pages serves public/index.html (the locale redirect) at "/", but `next dev` doesn't.
+  // Dev only: rewrites don't apply to static exports. Next logs a harmless warning about this.
+  ...(process.env.NODE_ENV === "development" && {
+    rewrites: async () => [{ source: "/", destination: "/index.html" }],
+  }),
   turbopack: {
     rules: {
       "*.css": {

@@ -12,6 +12,8 @@ interface StripeImageProps {
   delay?: number;
   priority?: boolean;
   imgClassName?: string;
+  /** CSS object-position for the crop. */
+  position?: string;
 }
 
 const toneClass = { white: "bg-white", sand: "bg-sand", ink: "bg-ink" } as const;
@@ -27,6 +29,7 @@ export function StripeImage({
   delay = 0,
   priority,
   imgClassName = "",
+  position,
 }: StripeImageProps) {
   return (
     <div
@@ -34,7 +37,15 @@ export function StripeImage({
       className={`relative overflow-hidden bg-sand-200 ${className}`}
       style={{ "--delay": `${delay}ms` } as CSSProperties}
     >
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={`blinds-img object-cover ${imgClassName}`} />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={`blinds-img object-cover ${imgClassName}`}
+        style={{ objectPosition: position }}
+      />
       <div aria-hidden className="pointer-events-none absolute inset-0 flex flex-col">
         {Array.from({ length: bands }, (_, i) => (
           <span

@@ -8,11 +8,13 @@ import { Arrow } from "@/components/ui/Arrow";
 interface GalleryProps {
   images: string[];
   alt: string;
+  /** Even grid of portrait tiles instead of the landscape mosaic. */
+  portrait?: boolean;
   labels: { photo: string; of: string; prev: string; next: string; close: string; open: string };
 }
 
 /** Mosaic grid of project photos with a keyboard-friendly lightbox. */
-export function Gallery({ images, alt, labels }: GalleryProps) {
+export function Gallery({ images, alt, portrait = false, labels }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -36,11 +38,13 @@ export function Gallery({ images, alt, labels }: GalleryProps) {
   }, [step]);
 
   // Mosaic: a wide lead image, then pairs; a leftover last image goes wide too.
-  const isWide = (i: number) => i === 0 || (images.length % 2 === 0 && i === images.length - 1);
+  const isWide = (i: number) => !portrait && (i === 0 || (images.length % 2 === 0 && i === images.length - 1));
+  // Portrait: rows of three, or pairs when three would leave a gap.
+  const portraitCols = images.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6">
+      <ul className={`grid gap-4 lg:gap-6 ${portrait ? portraitCols : "sm:grid-cols-2"}`}>
         {images.map((src, i) => (
           <li key={src} className={isWide(i) ? "sm:col-span-2" : ""}>
             <button
@@ -54,7 +58,7 @@ export function Gallery({ images, alt, labels }: GalleryProps) {
                   src={src}
                   alt={`${alt} — ${labels.photo} ${i + 1}`}
                   sizes={isWide(i) ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
-                  className={isWide(i) ? "aspect-[16/9]" : "aspect-[4/3]"}
+                  className={isWide(i) ? "aspect-[16/9]" : portrait ? "aspect-[4/5]" : "aspect-[4/3]"}
                   bands={6}
                   delay={(i % 2) * 120}
                 />

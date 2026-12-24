@@ -43,6 +43,7 @@ function Tile({ project, index, lang, feature }: { project: Project; index: numb
       <div className="absolute inset-0 transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.04]">
         <StripeImage
           src={project.cover}
+          position={project.coverPosition}
           alt={project.name[lang]}
           sizes={feature ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 42vw, 100vw"}
           className="h-full w-full"

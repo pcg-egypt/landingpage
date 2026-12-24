@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Panthera Capital Group",
-    "title": "Panthera Capital Group | Property & Asset Management",
+    "title": "Panthera Capital Group | Property & Facility Management",
     "description": "Panthera Capital Group (PCG) manages retail and dining destinations across Egypt — leasing, operations, tenant relations and long-term asset performance.",
     "projectsTitle": "Projects",
     "projectsDescription": "The retail and dining destinations managed day to day by Panthera Capital Group.",
@@ -24,8 +24,8 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Property & asset management",
-      "title": "Where properties reach their full potential.",
+      "eyebrow": "Property & facility management",
+      "title": "Elevating spaces into high-performing assets.",
       "lede": "Panthera Capital Group operates and manages properties and assets all across Egypt. From cleaning to leasing and everything in between, we handle it all.",
       "primary": "Explore our projects",
       "secondary": "Talk to us",
@@ -123,7 +123,7 @@
       "role": "Our role"
     },
     "status": "Operational",
-    "role": "Property & asset management",
+    "role": "Property & facility management",
     "overview": "Overview",
     "highlights": "Highlights",
     "services": "What PCG manages",
@@ -141,7 +141,7 @@
   "about": {
     "label": "About us",
     "title": "Patience, precision and presence.",
-    "lede": "PCG is a property and asset management company. We take responsibility for how a destination runs — and for how it performs over time.",
+    "lede": "PCG is a property and facility management company. We take responsibility for how a destination runs — and for how it performs over time.",
     "story": {
       "label": "Our story",
       "title": "Great places deserve to be run as well as they were built.",
@@ -222,7 +222,7 @@
     }
   },
   "footer": {
-    "tagline": "Property & asset management for retail and dining destinations.",
+    "tagline": "Property & facility management for retail and dining destinations.",
     "explore": "Explore",
     "contact": "Contact",
     "rights": "All rights reserved.",

@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       title: dict.meta.title,
       description: dict.meta.description,
       locale: lang === "ar" ? "ar_EG" : "en_US",
-      images: [{ url: new URL(asset("/images/projects/central-5/01.jpg"), site.url).href }],
+      images: [{ url: new URL(asset("/images/projects/central-5/04.jpg"), site.url).href }],
     },
   };
 }
