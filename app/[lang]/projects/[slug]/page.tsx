@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
       <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink text-white">
         {/* On desktop the covers are stretched past their native width: a slight blur hides the pixelation.
             The wrapper overhangs the section so the blur doesn't fade at the edges. */}
-        <div className="absolute inset-0 -z-20 lg:-inset-2 lg:blur-[2px]">
+        <div className="absolute inset-0 -z-20 lg:-inset-2 lg:blur-[4px]">
           <Image
             src={project.cover}
             style={{ objectPosition: project.heroPosition ?? project.coverPosition }}
