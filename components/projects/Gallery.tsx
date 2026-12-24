@@ -8,13 +8,13 @@ import { Arrow } from "@/components/ui/Arrow";
 interface GalleryProps {
   images: string[];
   alt: string;
-  /** Even grid of portrait tiles instead of the landscape mosaic. */
-  portrait?: boolean;
+  /** How many leading images are portrait: they get portrait tiles, the rest form the landscape mosaic. */
+  portraitCount?: number;
   labels: { photo: string; of: string; prev: string; next: string; close: string; open: string };
 }
 
 /** Mosaic grid of project photos with a keyboard-friendly lightbox. */
-export function Gallery({ images, alt, portrait = false, labels }: GalleryProps) {
+export function Gallery({ images, alt, portraitCount = 0, labels }: GalleryProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
 
@@ -37,16 +37,23 @@ export function Gallery({ images, alt, portrait = false, labels }: GalleryProps)
     return () => window.removeEventListener("keydown", onKey);
   }, [step]);
 
+  const isPortrait = (i: number) => i < portraitCount;
+  const landscapeCount = images.length - portraitCount;
   // Mosaic: a wide lead image, then pairs; a leftover last image goes wide too.
-  const isWide = (i: number) => !portrait && (i === 0 || (images.length % 2 === 0 && i === images.length - 1));
-  // Portrait: rows of three, or pairs when three would leave a gap.
-  const portraitCols = images.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  const isWide = (i: number) =>
+    i === portraitCount || (i > portraitCount && landscapeCount % 2 === 0 && i === images.length - 1);
+  // Portrait: rows of three, ending in one or two pairs when threes alone would leave a gap.
+  const pairedPortraits = [0, 4, 2][portraitCount % 3];
+  const span = (i: number) => {
+    if (isWide(i)) return "sm:col-span-6";
+    return isPortrait(i) && i < portraitCount - pairedPortraits ? "sm:col-span-2" : "sm:col-span-3";
+  };
 
   return (
     <>
-      <ul className={`grid gap-4 lg:gap-6 ${portrait ? portraitCols : "sm:grid-cols-2"}`}>
+      <ul className="grid gap-4 sm:grid-cols-6 lg:gap-6">
         {images.map((src, i) => (
-          <li key={src} className={isWide(i) ? "sm:col-span-2" : ""}>
+          <li key={src} className={span(i)}>
             <button
               type="button"
               onClick={() => open(i)}
@@ -58,7 +65,7 @@ export function Gallery({ images, alt, portrait = false, labels }: GalleryProps)
                   src={src}
                   alt={`${alt} — ${labels.photo} ${i + 1}`}
                   sizes={isWide(i) ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 640px) 50vw, 100vw"}
-                  className={isWide(i) ? "aspect-[16/9]" : portrait ? "aspect-[4/5]" : "aspect-[4/3]"}
+                  className={isWide(i) ? "aspect-[16/9]" : isPortrait(i) ? "aspect-[4/5]" : "aspect-[4/3]"}
                   bands={6}
                   delay={(i % 2) * 120}
                 />

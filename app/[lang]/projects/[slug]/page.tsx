@@ -168,7 +168,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </div>
         <Gallery
           images={project.gallery.slice(1)}
-          portrait={project.portraitGallery}
+          portraitCount={project.portraitCount}
           alt={project.name[lang]}
           labels={{
             photo: copy.photo,

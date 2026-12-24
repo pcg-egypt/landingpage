@@ -22,8 +22,8 @@ export interface Project {
   heroPosition?: string;
   /** The first photo is the cover; the rest fill the gallery grid. */
   gallery: string[];
-  /** Set when the gallery photos are all portrait, so the grid uses portrait tiles. */
-  portraitGallery?: boolean;
+  /** How many photos right after the cover are portrait; the remaining ones are landscape. Defaults to 0. */
+  portraitCount?: number;
 }
 
 function photos(slug: string, count: number): string[] {
@@ -71,8 +71,8 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/east-view/01.jpg"),
-    gallery: photos("east-view", 5),
-    portraitGallery: true,
+    gallery: photos("east-view", 10),
+    portraitCount: 4,
   },
   {
     slug: "pyramids-avenue",
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     cover: asset("/images/projects/pyramids-avenue/01.jpg"),
     coverPosition: "50% 28%",
     heroPosition: "50% 62%",
-    gallery: photos("pyramids-avenue", 5),
+    gallery: photos("pyramids-avenue", 6),
   },
   {
     slug: "central-5",
@@ -154,8 +154,8 @@ export const projects: Project[] = [
     },
     cover: asset("/images/projects/central-5/01.jpg"),
     coverPosition: "50% 12%",
-    gallery: photos("central-5", 4),
-    portraitGallery: true,
+    gallery: photos("central-5", 9),
+    portraitCount: 4,
   },
   {
     slug: "misr-el-mahrousa",
@@ -194,8 +194,8 @@ export const projects: Project[] = [
     cover: asset("/images/projects/misr-el-mahrousa/01.jpg"),
     coverPosition: "50% 39%",
     heroPosition: "50% 25%",
-    gallery: photos("misr-el-mahrousa", 3),
-    portraitGallery: true,
+    gallery: photos("misr-el-mahrousa", 7),
+    portraitCount: 3,
   },
   {
     slug: "north-lanes",
@@ -237,8 +237,8 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التسويق والفعاليات"],
     },
     cover: asset("/images/projects/north-lanes/01.jpg"),
-    gallery: photos("north-lanes", 7),
-    portraitGallery: true,
+    gallery: photos("north-lanes", 13),
+    portraitCount: 7,
   },
   {
     slug: "khalf-el-academy",
@@ -281,7 +281,7 @@ export const projects: Project[] = [
     },
     cover: asset("/images/projects/khalf-el-academy/01.jpg"),
     coverPosition: "50% 40%",
-    gallery: photos("khalf-el-academy", 2),
+    gallery: photos("khalf-el-academy", 3),
   },
 ];
 
