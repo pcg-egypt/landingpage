@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
         <div className="grid grid-cols-5 gap-4 lg:col-span-6">
           <StripeImage
-            src={asset("/images/projects/central-5/03.jpg")}
+            src={asset("/images/projects/central-5/02.jpg")}
             alt=""
             sizes="(min-width: 1024px) 30vw, 60vw"
             className="col-span-3 aspect-[3/4]"

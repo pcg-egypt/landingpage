@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Arrow } from "@/components/ui/Arrow";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale } from "@/lib/i18n";
-import { projects } from "@/lib/projects";
+import { featuredProjects } from "@/lib/projects";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -18,9 +18,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const { hero, intro, services, approach, cta } = dict.home;
-
-  // The home page features three projects; the full list lives on /projects.
-  const featured = projects.slice(0, 3);
 
   return (
     <>
@@ -108,7 +105,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
 
-        <FeaturedProjects projects={featured} lang={lang} />
+        <FeaturedProjects projects={featuredProjects} lang={lang} />
       </section>
 
       {/* -------------------------------------------------------- Services */}

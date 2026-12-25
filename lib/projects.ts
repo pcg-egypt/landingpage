@@ -153,9 +153,9 @@ export const projects: Project[] = [
       ar: ["التأجير ومزيج المستأجرين", "تشغيل العقار", "علاقات المستأجرين", "التقارير المالية"],
     },
     cover: asset("/images/projects/central-5/01.jpg"),
-    coverPosition: "50% 12%",
-    gallery: photos("central-5", 9),
-    portraitCount: 4,
+    heroPosition: "50% 30%",
+    gallery: photos("central-5", 8),
+    portraitCount: 3,
   },
   {
     slug: "misr-el-mahrousa",
@@ -288,6 +288,11 @@ export const projects: Project[] = [
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
+
+/** The projects on the home page, in display order. The first one gets the large tile. */
+const featuredSlugs = ["east-view", "north-lanes", "central-5"];
+
+export const featuredProjects: Project[] = featuredSlugs.flatMap((slug) => getProject(slug) ?? []);
 
 export function nextProject(slug: string): Project {
   const i = projects.findIndex((p) => p.slug === slug);
