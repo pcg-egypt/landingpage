@@ -75,45 +75,6 @@ export const projects: Project[] = [
     portraitCount: 4,
   },
   {
-    slug: "pyramids-avenue",
-    name: { en: "Pyramids Avenue", ar: "حدائق الأهرام" },
-    tagline: { en: "A dining and leisure strip, day and night", ar: "وجهة للطعام والترفيه ليلاً ونهاراً" },
-    summary: {
-      en: "A lively dining destination on Al Wahat Road with something for every taste — from coffee and a quick snack to a long meal with friends.",
-      ar: "وجهة طعام حيوية على طريق الواحات تناسب كل الأذواق — من القهوة والوجبات الخفيفة إلى وجبة على مهل مع الأصدقاء.",
-    },
-    overview: {
-      en: [
-        "Pyramids Avenue is a lively dining destination with something for every taste — from coffee and a quick snack to a leisurely meal with friends.",
-        "Well-known brands line a single, easy-to-reach strip with a relaxed, energetic atmosphere. Managing it means keeping a busy food destination clean, safe and inviting at every hour it's open.",
-      ],
-      ar: [
-        "حدائق الأهرام وجهة طعام حيوية تناسب كل الأذواق — من القهوة والوجبات الخفيفة إلى وجبة على مهل مع الأصدقاء.",
-        "تصطف علامات تجارية معروفة على امتداد واحد يسهل الوصول إليه، في أجواء مريحة ونابضة بالحياة. وإدارتها تعني الحفاظ على وجهة طعام مزدحمة نظيفة وآمنة وجذابة في كل ساعات العمل.",
-      ],
-    },
-    highlights: {
-      en: ["Dining for every taste", "From quick snacks to leisurely meals", "Relaxed, energetic atmosphere", "Open day and night"],
-      ar: [
-        "خيارات طعام لكل الأذواق",
-        "من الوجبات الخفيفة السريعة إلى الوجبات على مهل",
-        "أجواء مريحة ونابضة بالحياة",
-        "مفتوحة ليلاً ونهاراً",
-      ],
-    },
-    type: { en: "Dining & leisure hub", ar: "وجهة طعام وترفيه" },
-    location: { en: "Al Wahat Road, 6th of October", ar: "طريق الواحات، 6 أكتوبر" },
-    mapUrl: "https://maps.app.goo.gl/YCTdzLEsdeJs9MYK8",
-    services: {
-      en: ["Property operations", "Tenant relations", "Facility & safety management", "Marketing & activation"],
-      ar: ["تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة", "التسويق والفعاليات"],
-    },
-    cover: asset("/images/projects/pyramids-avenue/01.jpg"),
-    coverPosition: "50% 28%",
-    heroPosition: "50% 62%",
-    gallery: photos("pyramids-avenue", 6),
-  },
-  {
     slug: "central-5",
     name: { en: "Central 5 Mall", ar: "سنترال 5 مول" },
     tagline: { en: "The heart of urban retail", ar: "قلب تجربة التسوق الحضري" },
@@ -282,6 +243,45 @@ export const projects: Project[] = [
     cover: asset("/images/projects/khalf-el-academy/01.jpg"),
     coverPosition: "50% 40%",
     gallery: photos("khalf-el-academy", 3),
+  },
+  {
+    slug: "pyramids-avenue",
+    name: { en: "Pyramids Avenue", ar: "حدائق الأهرام" },
+    tagline: { en: "A dining and leisure strip, day and night", ar: "وجهة للطعام والترفيه ليلاً ونهاراً" },
+    summary: {
+      en: "A lively dining destination on Al Wahat Road with something for every taste — from coffee and a quick snack to a long meal with friends.",
+      ar: "وجهة طعام حيوية على طريق الواحات تناسب كل الأذواق — من القهوة والوجبات الخفيفة إلى وجبة على مهل مع الأصدقاء.",
+    },
+    overview: {
+      en: [
+        "Pyramids Avenue is a lively dining destination with something for every taste — from coffee and a quick snack to a leisurely meal with friends.",
+        "Well-known brands line a single, easy-to-reach strip with a relaxed, energetic atmosphere. Managing it means keeping a busy food destination clean, safe and inviting at every hour it's open.",
+      ],
+      ar: [
+        "حدائق الأهرام وجهة طعام حيوية تناسب كل الأذواق — من القهوة والوجبات الخفيفة إلى وجبة على مهل مع الأصدقاء.",
+        "تصطف علامات تجارية معروفة على امتداد واحد يسهل الوصول إليه، في أجواء مريحة ونابضة بالحياة. وإدارتها تعني الحفاظ على وجهة طعام مزدحمة نظيفة وآمنة وجذابة في كل ساعات العمل.",
+      ],
+    },
+    highlights: {
+      en: ["Dining for every taste", "From quick snacks to leisurely meals", "Relaxed, energetic atmosphere", "Open day and night"],
+      ar: [
+        "خيارات طعام لكل الأذواق",
+        "من الوجبات الخفيفة السريعة إلى الوجبات على مهل",
+        "أجواء مريحة ونابضة بالحياة",
+        "مفتوحة ليلاً ونهاراً",
+      ],
+    },
+    type: { en: "Dining & leisure hub", ar: "وجهة طعام وترفيه" },
+    location: { en: "Al Wahat Road, 6th of October", ar: "طريق الواحات، 6 أكتوبر" },
+    mapUrl: "https://maps.app.goo.gl/YCTdzLEsdeJs9MYK8",
+    services: {
+      en: ["Property operations", "Tenant relations", "Facility & safety management", "Marketing & activation"],
+      ar: ["تشغيل العقار", "علاقات المستأجرين", "إدارة المرافق والسلامة", "التسويق والفعاليات"],
+    },
+    cover: asset("/images/projects/pyramids-avenue/01.jpg"),
+    coverPosition: "50% 28%",
+    heroPosition: "50% 62%",
+    gallery: photos("pyramids-avenue", 6),
   },
 ];
 

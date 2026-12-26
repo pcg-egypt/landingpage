@@ -16,8 +16,8 @@ export const site = {
     ar: "القاهرة الجديدة، القاهرة، مصر",
   },
   hours: {
-    en: "Sunday – Thursday, 9:00 – 17:00",
-    ar: "الأحد – الخميس، 9:00 – 17:00",
+    en: "Sunday – Thursday, 9:00 AM – 5:00 PM",
+    ar: "الأحد – الخميس، 9:00 ص – 5:00 م",
   },
   social: {
     linkedin: "",
