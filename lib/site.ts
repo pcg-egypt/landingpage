@@ -7,7 +7,7 @@ export const site = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://www.pcg-egypt.com"),
-  email: "info@pcg.example",
+  email: "info@pcg-egypt.com",
   phone: "+20 100 000 0000",
   /** Digits only, used for tel: links. */
   phoneHref: "+201000000000",
